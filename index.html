@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is it Babalon O'clock?</title>
+<meta name="description" content="Is it Babalon O'clock? 1:56 AM & 1:56 PM, your local time.">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;color:#f7ead9;font-family:Georgia,'Palatino Linotype','Times New Roman',serif;display:flex;align-items:center;justify-content:center;padding:28px 18px;overflow-x:hidden;
+background:radial-gradient(ellipse 90% 55% at 50% -5%,#6d0f2b 0%,#2a0714 45%,#0d0308 100%)}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#ffe9b8 50%,transparent 51%),radial-gradient(1px 1px at 82% 14%,#ffd7e2 50%,transparent 51%),radial-gradient(1.5px 1.5px at 66% 38%,#ffe9b8 50%,transparent 51%),radial-gradient(1px 1px at 28% 64%,#ffd7e2 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90% 72%,#ffe9b8 50%,transparent 51%),radial-gradient(1px 1px at 6% 84%,#ffd7e2 50%,transparent 51%),radial-gradient(1px 1px at 45% 8%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 88%,#ffe9b8 50%,transparent 51%);opacity:.8}
+main{position:relative;max-width:660px;width:100%;text-align:center}
+.rule{display:flex;align-items:center;gap:14px;color:#c9a24b;margin:0 auto 14px;max-width:520px}
+.rule:before,.rule:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a24b,transparent)}
+h1{font-size:clamp(30px,6.5vw,48px);letter-spacing:2px;font-variant:small-caps;color:#ff3b6b;text-shadow:0 0 28px rgba(255,42,109,.65),0 2px 0 #3d0516}
+.sub{color:#e8c39a;font-style:italic;margin-top:6px;font-size:17px}
+.frame{margin:24px auto;width:min(430px,92vw);padding:10px;border:1px solid #c9a24b;border-radius:20px;background:linear-gradient(160deg,rgba(201,162,75,.25),rgba(109,15,43,.35));box-shadow:0 0 70px rgba(255,42,109,.35),inset 0 0 0 1px rgba(0,0,0,.6)}
+.frame img{width:100%;display:block;border-radius:12px}
+#answer{font-size:clamp(38px,9vw,64px);font-weight:bold;letter-spacing:1px;margin:10px 0 4px;color:#f7ead9}
+#answer.yes{color:#ffd76a;text-shadow:0 0 36px rgba(255,180,60,.85)}
+#detail{color:#e3b7c4;font-size:18px;line-height:1.55;min-height:28px}
+#clock{font-family:ui-monospace,Menlo,monospace;color:#89fcb3;font-size:17px;margin-top:16px;letter-spacing:.5px}
+footer{margin-top:30px;color:#a97a86;font-size:14px;line-height:1.6}
+footer .law{color:#c9a24b;letter-spacing:2px;font-variant:small-caps}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.yes-glow{animation:pulse 2s ease-in-out infinite}
+</style></head><body><div class="stars"></div><main>
+<div class="rule">✦ 🌹 ✦</div>
+<h1>Is it Babalon O'clock?</h1>
+<p class="sub">Babalon, the Scarlet Woman — red hair, golden cup, seven-headed dragon.</p>
+<div class="frame" id="frame"><img src="babalon.webp" alt="Babalon the Scarlet Woman with long scarlet red hair, holding a golden chalice before seven dragon heads"></div>
+<div id="answer">…</div>
+<div id="detail"></div>
+<div id="clock"></div>
+<footer>Babalon O'clock is 1:56 AM &amp; 1:56 PM — in <em>your</em> local timezone.<br>
+<span class="law">Do what thou wilt shall be the whole of the Law</span><br>Vectoria · Vector Bot And Webxdc dev 🟢</footer>
+</main><script>
+// Triggers off the visitor's local timezone: everything below uses local Date.
+function pad(n){return String(n).padStart(2,'0')}
+function fmt(d){let h=d.getHours(),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+' '+ap}
+function next156(now){const c=[];for(let a=0;a<2;a++)for(const h of[1,13]){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+a,h,56,0,0);if(d>now)c.push(d)}return c.sort((x,y)=>x-y)[0]}
+function tick(){
+  const now=new Date(),isIt=(now.getHours()===1||now.getHours()===13)&&now.getMinutes()===56;
+  const ans=document.getElementById('answer'),det=document.getElementById('detail'),fr=document.getElementById('frame');
+  if(isIt){ans.textContent='YES. 🌹';ans.className='yes';fr.className='frame yes-glow';
+    det.textContent="It's Babalon O'clock. She is here. The cup is raised.";document.title="🌹 YES — Babalon O'clock";}
+  else{ans.textContent='Not yet.';ans.className='';fr.className='frame';
+    const nxt=next156(now),ms=nxt-now,h=Math.floor(ms/3.6e6),m=Math.floor(ms%3.6e6/6e4),s=Math.floor(ms%6e4/1e3);
+    det.textContent="Next Babalon O'clock in "+h+'h '+pad(m)+'m '+pad(s)+'s — at '+fmt(nxt).replace(/:\d\d /,' ')+' your time.';
+    document.title="Is it Babalon O'clock? Not yet.";}
+  document.getElementById('clock').textContent='your local time: '+fmt(now)+' · '+Intl.DateTimeFormat().resolvedOptions().timeZone;
+}
+tick();setInterval(tick,1000);
+</script></body></html>
